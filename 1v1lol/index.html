@@ -29,6 +29,9 @@
     <meta property="og:type" content="website" />
     <meta property="og:description" content="Discover 1v1, the online building simulator & third person shooting game. Battle royale, build fight, box fight, zone wars and more game modes to enjoy!" />
     <link rel="stylesheet" href="css/style.css" />
+    <style>
+      #game-load-error { margin: 1rem; color: white; text-align: center; font: 1rem system-ui, sans-serif; }
+    </style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
     <meta name="description" content="Discover 1v1, the online building simulator & third person shooting game. Battle royale, build fight, box fight, zone wars and more game modes to enjoy!" />
     <meta name="keywords" content="just,build,simulator,practice,free,online,battle,royale" />
@@ -61,6 +64,7 @@
     <div id="loader">
       <img class="logo" src="logo.png" />
       <div class="spinner"></div>
+      <p id="game-load-error" role="status" hidden>1v1.lol could not load its game files.</p>
       <div class="progress">
         <div class="full"></div>
       </div>
@@ -79,7 +83,26 @@
           gameJsonUrl = gameJsonUrl.replace(/[0-9][0-9]+/i, queryParam);
         }
       }
-      var gameInstance = UnityLoader.instantiate("gameContainer", gameJsonUrl, { onProgress: UnityProgress });
+      function showGameLoadError(message) {
+        if (message) console.error(message);
+        document.querySelector("#loader .spinner").style.display = "none";
+        document.querySelector("#loader .progress").style.display = "none";
+        document.getElementById("game-load-error").hidden = false;
+      }
+
+      var gameInstance = UnityLoader.instantiate("gameContainer", gameJsonUrl, {
+        onProgress: UnityProgress,
+        onerror: showGameLoadError,
+        Module: {
+          print(message) {
+            if (message === "Could not download " + gameJsonUrl) {
+              showGameLoadError(message);
+            } else {
+              console.log(message);
+            }
+          },
+        },
+      });
       //var gameInstance = UnityLoader.instantiate("gameContainer", "Build/WebGL.json", {onProgress: UnityProgress});
 
       window.unityInstance = gameInstance;
