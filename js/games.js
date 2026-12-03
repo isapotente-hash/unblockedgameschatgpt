@@ -89,10 +89,11 @@ function createGameCard(game, pinnedCard = false) {
 	cover.loading = "lazy";
 	cover.alt = `${game.name} cover`;
 	cover.addEventListener("error", () => { cover.src = fallbackCover(game.name); }, { once: true });
-	cover.src = game.embedUrl ? game.image || fallbackCover(game.name) : `${game.directory}/${game.image}`;
+	const artwork = game.image && (game.embedUrl ? game.image : `${game.directory}/${game.image}`);
+	cover.src = artwork || fallbackCover(game.name);
 	launch.append(cover);
 
-	const name = document.createElement("h1");
+	const name = document.createElement("h3");
 	name.textContent = game.name;
 	const star = document.createElement("img");
 	star.className = "star";
@@ -125,7 +126,10 @@ function createGameCard(game, pinnedCard = false) {
 		if (!event.target.closest("a, .star")) launch.click();
 	});
 
-	card.append(launch, name, star);
+	const caption = document.createElement("div");
+	caption.className = "game-caption";
+	caption.append(star, name);
+	card.append(launch, caption);
 	return card;
 }
 

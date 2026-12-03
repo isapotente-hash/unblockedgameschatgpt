@@ -13,7 +13,7 @@
      <script type="module" src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.9.0/cdn/shoelace-autoloader.js"></script>
     <!-- initialize my stuff -->
     <script src="./js/all.js"></script>
-    <script src="./js/games.js?v=3" defer></script>
+    <script src="./js/games.js?v=4" defer></script>
     <script src="./js/main.js"></script>
 <script src="./js/themes.js"></script>
     <script src="./js/cookie.js"></script>
@@ -48,6 +48,11 @@
       });
     </script>
     <script src="./js/ad-free.js" defer></script>
+    <style>
+      .game-caption { display: flex; align-items: flex-start; gap: .4rem; padding: .35rem .45rem .5rem; }
+      .game-caption .star { float: none; flex: 0 0 1rem; width: 1rem; margin: .1rem 0 0; }
+      .game-caption h3 { flex: 1; min-width: 0; font-size: .85rem; line-height: 1.25; overflow-wrap: anywhere; }
+    </style>
   </head>
   <alerts>
     <sl-alert class="safemodeinfo" variant="primary" duration="6000" closable>

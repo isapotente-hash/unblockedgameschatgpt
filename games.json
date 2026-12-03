@@ -93,7 +93,7 @@
   },
       {
     "name": "CMM Client",
-    "image": "cover.svg",
+    "image": "",
     "directory": "cmm-client",
     "recommended": "1"
   },
