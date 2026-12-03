@@ -181,13 +181,7 @@
     "image": "icon.png",
     "viewport": {"width":550,"height":400}
   },
-  {
-    "name": "GBA Emulator",
-    "directory": "gba",
-    "image": "icon.png",
-    "recommended": "1",
-    "viewport": "fluid"
-  },
+  
   {
     "name": "Celeste",
     "directory": "celeste",
@@ -871,12 +865,7 @@
     "directory": "ducklife6",
     "image": "ducklife5.png"
   },
-  {
-    "name": "webretro",
-    "directory": "webretro",
-    "image": "assets/icons/icon204.png",
-    "viewport": "fluid"
-  },
+  
   {
     "name": "osu!mania",
     "directory": "osumania",
@@ -950,12 +939,7 @@
     "image": "favicon-180.png",
     "viewport": "fluid"
   },
-  {
-    "name": "emulatorJS",
-    "directory": "emulatorjs",
-    "image": "logo.png",
-    "viewport": "fluid"
-  },
+  
   {
     "name": "Geometry Rash",
     "directory": "geometryrash",
@@ -1045,17 +1029,8 @@
     "directory": "nutsim",
     "image": "images/icon.png"
   },
-  {
-    "name": "Pokemon",
-    "directory": "pokemon",
-    "image": "logo.jpg"
-  },
-  {
-    "name": "Super Smash Bros",
-    "directory": "supersmashbros",
-    "image": "logo.jpg",
-    "viewport": {"width":4,"height":3}
-  },
+  
+  
   {
     "name": "Skibidi 1 v 100",
     "directory": "skibiditoilet",
@@ -1106,11 +1081,7 @@
     "image": "icon-114.png",
     "viewport": {"width":640,"height":480}
   },
-  {
-    "name": "Commodore 64 Clicker",
-    "directory": "commodoreclicker",
-    "image": "test.jpg"
-  },
+  
   {
     "name": "Stickman Boost",
     "directory": "stickmanboost",
@@ -1262,24 +1233,7 @@
     "directory": "russiancardriver",
     "image": "russian-car-driver.webp"
   },
-  {
-    "name": "Legend of Zelda - Ocarina of Time",
-    "directory": "ocarinaoftime",
-    "image": "oc.jpg",
-    "viewport": {"width":4,"height":3}
-  },
-  {
-    "name": "Metroid: Zero Mission",
-    "directory": "metroidzeromission",
-    "image": "zero.jpeg",
-    "viewport": {"width":240,"height":160}
-  },
-  {
-    "name": "Guilty Gear",
-    "directory": "guiltygear",
-    "image": "ggx.jpg",
-    "viewport": {"width":240,"height":160}
-  },
+
   {
     "name": "A Dark Room",
     "directory": "adarkroom",
