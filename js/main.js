@@ -22,7 +22,6 @@ document.addEventListener("DOMContentLoaded", function () {
 			document.querySelectorAll('[id=adcontainer]')[i].innerHTML = "";
 		}
 	}
-	const iconSetting = document.querySelector("input#discordIcon");
 	const blockClose = document.querySelector("input#blockClose");
 	const openBlank = document.getElementById("blank");
 	if (localStorage.getItem("theme")) {
@@ -33,20 +32,6 @@ document.addEventListener("DOMContentLoaded", function () {
 		document.body.setAttribute("theme", localStorage.getItem("selenite.theme"));
 	} else {
 		document.body.setAttribute("theme", "main");
-	}
-	if (document.querySelector("widgetbot-crate")) {
-		if (localStorage.getItem("selenite.discordIcon") == "true") {
-			const widget = document.querySelector("widgetbot-crate");
-			widget.setAttribute("style", "display:none");
-		}
-	}
-	if (document.querySelector("input#discordIcon")) {
-		if (localStorage.getItem("selenite.discordIcon") == "true") {
-			iconSetting.checked = true;
-		}
-		iconSetting.addEventListener("click", () => {
-			localStorage.setItem("selenite.discordIcon", iconSetting.checked);
-		});
 	}
 	if (document.querySelector("input#blockClose")) {
 		if (localStorage.getItem("selenite.blockClose") == "true") {
