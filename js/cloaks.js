@@ -29,10 +29,10 @@ function clearCloak() {
 	link = document.createElement("link");
 	link.rel = "icon";
 	document.head.appendChild(link);
-	link.href = "/favicon.png";
+	link.href = "./favicon.png";
 }
 async function loadCloaks() {
-  const response = await fetch("/cloaks.json");
+  const response = await fetch("./cloaks.json");
   cloaklist = await response.json();
 	var presetCloaks = document.getElementById("presetCloaks");
 	presetCloaks.onchange = (event) => {

@@ -1,3 +1,6 @@
+const seleniteScriptBase = new URL("./", document.currentScript.src);
+const seleniteSiteBase = new URL("../", seleniteScriptBase);
+
 let backup_icon;
 let backup_name;
 function setCloak(name, icon) {
@@ -38,7 +41,7 @@ function setCloak(name, icon) {
 }
 if (getCookie("debugging") == 1) {
 	const debugscript = document.createElement("script");
-	debugscript.setAttribute("src", "/js/debug.js");
+	debugscript.src = new URL("debug.js", seleniteScriptBase).href;
 	document.head.append(debugscript);
 }
 function getCookie(cname) {
@@ -101,7 +104,7 @@ document.addEventListener(
 	},
 	false
 );
-if (location.pathname.substring(1).includes("/") && localStorage.getItem("selenite.blockClose") == "true") {
+if (location.pathname.slice(seleniteSiteBase.pathname.length).includes("/") && localStorage.getItem("selenite.blockClose") == "true") {
 	window.addEventListener("beforeunload", (e) => {
 		e.preventDefault();
 		e.returnValue = "";
@@ -132,7 +135,7 @@ addEventListener("visibilitychange", (e) => {
 					}
 				}
 				document.head.appendChild(icon);
-				icon.href = location.origin + "/favicon.ico";
+				icon.href = new URL("favicon.ico", seleniteSiteBase).href;
 			} else {
 				document.head.appendChild(backup_icon);
 			}
