@@ -1,87 +1,74 @@
+const themeProperties = ["inputbg", "inputborder", "uibg", "textcolor", "bg"];
+
+function readCustomTheme() {
+	try {
+		const saved = JSON.parse(localStorage.getItem("selenite.customTheme"));
+		return saved && typeof saved === "object" ? saved : {};
+	} catch {
+		return {};
+	}
+}
+
 function customTheme() {
 	localStorage.setItem("selenite.theme", "custom");
 	document.body.setAttribute("theme", "custom");
-	document.getElementById("customMenu").style.display = "block";
+	const menu = document.getElementById("customMenu");
+	if (menu) menu.style.display = "block";
 	loadTheme();
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-	loadTheme();
-    if(localStorage.getItem("selenite.theme") == "custom"){
-        document.getElementById("customMenu").style.display = "block";
-        document.getElementById("inputbg").value = getComputedStyle(document.body).getPropertyValue("--inputbg");
-        document.getElementById("uibg").value = getComputedStyle(document.body).getPropertyValue("--uibg");
-        document.getElementById("textcolor").value = getComputedStyle(document.body).getPropertyValue("--textcolor");
-        document.getElementById("bg").value = getComputedStyle(document.body).getPropertyValue("--bg");
-        if(getComputedStyle(document.body).getPropertyValue("--bg").includes("url")){
-            document.getElementById("bgimg").value = getComputedStyle(document.body).getPropertyValue("--bg").replace("url(", "").replace(")", "");
-            document.getElementById("bg").value = "#000000";
-        } else {
-            document.getElementById("bg").value = getComputedStyle(document.body).getPropertyValue("--bg");
-        }
-    };
-	if(location.pathname.includes("/settings")) {
-		document.getElementById("inputbg").addEventListener("change", (e) => {
-			changeTheme("inputbg", e.target.value);
-		});
-		document.getElementById("inputborder").addEventListener("change", (e) => {
-			changeTheme("inputborder", e.target.value);
-		});
-		document.getElementById("uibg").addEventListener("change", (e) => {
-			changeTheme("uibg", e.target.value);
-		});
-		document.getElementById("textcolor").addEventListener("change", (e) => {
-			changeTheme("textcolor", e.target.value);
-		});
-		document.getElementById("bg").addEventListener("change", (e) => {
-			changeTheme("bg", e.target.value);
-		});
-		document.getElementById("bgimg").addEventListener("keydown", (e) => {
-			if (e.key == "Enter") {
-				changeTheme("bg", e.target.value);
-			}
-		});
-	}
-});
 function loadTheme() {
-	if (localStorage.getItem("selenite.theme") == "custom") {
-		let theme = localStorage.getItem("selenite.customTheme");
-		if (theme) {
-			theme = JSON.parse(theme);
-			for (let i = 0; i < Object.keys(theme).length; i++) {
-				document.body.style.setProperty(`--${Object.keys(theme)[i]}`, eval(`theme.${Object.keys(theme)[i]}   `));
-			}
-		}
+	if (localStorage.getItem("selenite.theme") !== "custom") return;
+	const values = readCustomTheme();
+	for (const name of themeProperties) {
+		if (typeof values[name] === "string") document.body.style.setProperty(`--${name}`, values[name]);
 	}
 }
 
 function changeTheme(name, value) {
-    if(isValidHttpUrl(value)){
-        value = `url(${value})`;
-    }
-	ogStyle = localStorage.getItem("selenite.customTheme");
-	if (ogStyle) {
-		ogStyle = JSON.parse(ogStyle);
-		ogStyle[name] = value;
-		localStorage.setItem("selenite.customTheme", JSON.stringify(ogStyle));
-		loadTheme();
-	} else {
-		ogStyle = {};
-		ogStyle[name] = value;
-		localStorage.setItem("selenite.customTheme", JSON.stringify(ogStyle));
-		loadTheme();
+	if (!themeProperties.includes(name)) return;
+	if (isValidHttpUrl(value)) value = `url("${new URL(value).href}")`;
+	const values = readCustomTheme();
+	values[name] = value;
+	localStorage.setItem("selenite.customTheme", JSON.stringify(values));
+	loadTheme();
+}
+
+function isValidHttpUrl(value) {
+	try {
+		return ["http:", "https:"].includes(new URL(value).protocol);
+	} catch {
+		return false;
 	}
 }
 
-// https://stackoverflow.com/a/43467144
-function isValidHttpUrl(string) {
-    let url;
-    
-    try {
-      url = new URL(string);
-    } catch (_) {
-      return false;  
-    }
-  
-    return url.protocol === "http:" || url.protocol === "https:";
-  }
+document.addEventListener("DOMContentLoaded", () => {
+	loadTheme();
+	const menu = document.getElementById("customMenu");
+	if (!menu) return;
+
+	for (const name of themeProperties) {
+		const input = document.getElementById(name);
+		if (!input) continue;
+		input.addEventListener("change", () => changeTheme(name, input.value));
+	}
+	const imageInput = document.getElementById("bgimg");
+	imageInput?.addEventListener("keydown", event => {
+		if (event.key === "Enter") changeTheme("bg", imageInput.value);
+	});
+
+	if (localStorage.getItem("selenite.theme") !== "custom") return;
+	menu.style.display = "block";
+	const styles = getComputedStyle(document.body);
+	for (const name of themeProperties) {
+		const input = document.getElementById(name);
+		if (!input) continue;
+		const value = styles.getPropertyValue(`--${name}`).trim();
+		if (name === "bg" && value.startsWith("url(")) {
+			if (imageInput) imageInput.value = value.match(/^url\(["']?(.*?)["']?\)/)?.[1] ?? "";
+			input.value = "#000000";
+		} else {
+			input.value = value;
+		}
+	}
+});

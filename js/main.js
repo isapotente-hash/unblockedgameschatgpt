@@ -40,7 +40,8 @@ document.addEventListener("DOMContentLoaded", function () {
 			localStorage.setItem("selenite.blockClose", blockClose.checked);
 		});
 	}
-	if (document.querySelector("input#tabDisguise")) {
+	const tabDisguise = document.querySelector("input#tabDisguise");
+	if (tabDisguise) {
 		if (localStorage.getItem("selenite.tabDisguise") == "true") {
 			tabDisguise.checked = true;
 		}
@@ -53,27 +54,15 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 function checkAlert() {
-	if (!Cookies.get("supportalert")) {
-		const dialog = document.querySelector(".dialog-width");
-		const openButton = dialog.nextElementSibling;
-		const closeButton = dialog.querySelector('sl-button[slot="footer"]');
-		setTimeout(() => {
-			dialog.removeAttribute("display");
-			dialog.show();
-		}, 250);
-		closeButton.addEventListener("click", () => dialog.hide());
+	const dialog = document.querySelector(".dialog-width");
+	if (!dialog || !window.Cookies || Cookies.get("supportalert")) return;
+	customElements.whenDefined("sl-dialog").then(() => {
+		dialog.style.removeProperty("display");
+		dialog.show();
+		dialog.querySelector('sl-button[slot="footer"]')?.addEventListener("click", () => dialog.hide());
 		Cookies.set("supportalert", true, { expires: 60 });
-	}
+	});
 }
-function setPanicMode() {
-	if (!$("#panic").val().startsWith("https")) {
-		document.cookie = "panicurl=https://" + $("#panic").val();
-		return;
-	}
-
-	document.cookie = "panicurl=" + $("#panic").val();
-}
-
 function copyToClipboard(text) {
 	navigator.clipboard.writeText(text);
 	alert("Copied text!");

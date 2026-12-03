@@ -1,16 +1,23 @@
-$.getJSON("./quotes.json", function (data) {
-	let index = data[Math.floor(Math.random() * data.length)];
-	if (index.includes("OGNUM1") && index.includes("SQRTNUM1")) {
-		let ognum = Math.floor(Math.random() * 3000);
-		index = "the square root of " + ognum + " is " + Math.sqrt(ognum);
-	} else if (index.includes("CURRENTURL")) {
-		index = window.location.hostname;
+async function showRandomQuote() {
+	const quote = document.getElementById("randomquote");
+	if (!quote) return;
+
+	try {
+		const response = await fetch("./quotes.json");
+		if (!response.ok) return;
+		const quotes = await response.json();
+		if (!Array.isArray(quotes) || !quotes.length) return;
+		let text = quotes[Math.floor(Math.random() * quotes.length)];
+		if (text.includes("OGNUM1") && text.includes("SQRTNUM1")) {
+			const number = Math.floor(Math.random() * 3000);
+			text = `the square root of ${number} is ${Math.sqrt(number)}`;
+		} else if (text.includes("CURRENTURL")) {
+			text = location.hostname;
+		}
+		quote.textContent = text;
+	} catch {
+		// The homepage can still be used if its rotating quote is unavailable.
 	}
-	if (document.readyState === "complete") {
-		document.getElementById("randomquote").innerHTML = index;
-	} else {
-		document.addEventListener("DOMContentLoaded", () => {
-			document.getElementById("randomquote").innerHTML = index;
-		});
-	}
-});
+}
+
+showRandomQuote();

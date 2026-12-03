@@ -1,100 +1,59 @@
-// ty 3kh0 for the code <33333
+// Selenite save files use the format shared with 3kh0.
 function getMainSave() {
-  var mainSave = {};
-  // List of items in localStorage that should not be saved
-  var localStorageDontSave = ["supportalert"];
-
-  // Convert localStorage to an array of key-value pairs and remove the items that should not be saved
-  localStorageSave = Object.entries(localStorage);
-
-  for (let entry in localStorageSave) {
-    if (localStorageDontSave.includes(localStorageSave[entry][0])) {
-      localStorageSave.splice(entry, 1);
-    }
-  }
-
-  // Convert the localStorage array to a base64-encoded JSON string
-  localStorageSave = btoa(JSON.stringify(localStorageSave));
-
-  // Add the localStorage data to the mainSave object
-  mainSave.localStorage = localStorageSave;
-
-  // Get the cookies data and add it to the mainSave object
-  cookiesSave = document.cookie;
-  cookiesSave = btoa(cookiesSave);
-  mainSave.cookies = cookiesSave;
-
-  // Convert the mainSave object to a base64-encoded JSON string
-  mainSave = btoa(JSON.stringify(mainSave));
-
-  // Encrypt the mainSave data using AES encryption with the key 'save'
-  mainSave = CryptoJS.AES.encrypt(mainSave, "egamepass").toString();
-
-  // Return the encrypted mainSave data
-  return mainSave;
+	const storage = Object.entries(localStorage).filter(([key]) => key !== "supportalert");
+	const json = JSON.stringify(storage).replace(/[^\x00-\x7F]/g, character =>
+		`\\u${character.charCodeAt(0).toString(16).padStart(4, "0")}`
+	);
+	const save = { localStorage: btoa(json), cookies: btoa(document.cookie) };
+	return CryptoJS.AES.encrypt(btoa(JSON.stringify(save)), "egamepass").toString();
 }
 
-// Function to download the main save data as a file
 function downloadMainSave() {
-  var data = new Blob([getMainSave()]);
-  var dataURL = URL.createObjectURL(data);
-
-  var fakeElement = document.createElement("a");
-  fakeElement.href = dataURL;
-  fakeElement.download = "your.selenite.save";
-  fakeElement.click();
-  URL.revokeObjectURL(dataURL);
+	try {
+		const url = URL.createObjectURL(new Blob([getMainSave()]));
+		const link = document.createElement("a");
+		link.href = url;
+		link.download = "your.selenite.save";
+		link.click();
+		setTimeout(() => URL.revokeObjectURL(url), 1000);
+	} catch {
+		alert("The save could not be downloaded. Try refreshing the page.");
+	}
 }
 
-// Function to get the main save data from an uploaded file
 function getMainSaveFromUpload(data, key) {
-  if(key) {
-    data = CryptoJS.AES.decrypt(data, key).toString(CryptoJS.enc.Utf8);
-  } else {
-    data = CryptoJS.AES.decrypt(data, "egamepass").toString(CryptoJS.enc.Utf8);
-  }
-  // Parse the decrypted data as JSON
-  var mainSave = JSON.parse(atob(data));
-  var mainLocalStorageSave = JSON.parse(atob(mainSave.localStorage));
-  var cookiesSave = atob(mainSave.cookies);
-
-  // Set the items in localStorage using the uploaded data
-  for (let item of mainLocalStorageSave) {
-    localStorage.setItem(item[0], item[1]);
-  }
-
-  // Set the cookies using the uploaded data
-  document.cookie = cookiesSave;
+	const decrypted = CryptoJS.AES.decrypt(data, key || "egamepass").toString(CryptoJS.enc.Utf8);
+	const save = JSON.parse(atob(decrypted));
+	const entries = JSON.parse(atob(save.localStorage));
+	const cookies = atob(save.cookies);
+	if (!Array.isArray(entries) || entries.some(entry =>
+		!Array.isArray(entry) || entry.length !== 2 || entry.some(value => typeof value !== "string")
+	)) {
+		throw new Error("Invalid save file");
+	}
+	for (const [key, value] of entries) localStorage.setItem(key, value);
+	for (const cookie of cookies.split(";").map(value => value.trim())) {
+		if (cookie.includes("=")) document.cookie = `${cookie}; Path=/`;
+	}
 }
 
-// Function to handle the file upload
 function uploadMainSave(key) {
-  var hiddenUpload = document.querySelector(".hiddenUpload");
-  hiddenUpload.click();
-
-  // Listen for the change event on the file input element
-  hiddenUpload.addEventListener("change", function (e) {
-    var files = e.target.files;
-    var file = files[0];
-    if (!file) {
-      return;
-    }
-
-    // Read the contents of the uploaded file as text and call getMainSaveFromUpload with the result
-    var reader = new FileReader();
-
-    reader.onload = function (e) {
-      if(key) {
-        getMainSaveFromUpload(e.target.result, key);
-      } else {
-        getMainSaveFromUpload(e.target.result);
-      }
-      $("#upload").text("Upload Successful!")
-      setTimeout(function() {
-        $("#upload").text("Upload Save")
-      }, 3000)
-    };
-
-    reader.readAsText(file);
-  });
+	const input = document.querySelector(".hiddenUpload");
+	if (!input) return;
+	input.value = "";
+	input.onchange = async () => {
+		const file = input.files?.[0];
+		if (!file) return;
+		const button = document.getElementById("upload");
+		try {
+			getMainSaveFromUpload(await file.text(), key);
+			if (button) {
+				button.textContent = "Upload Successful!";
+				setTimeout(() => { button.textContent = "Upload Save"; }, 3000);
+			}
+		} catch {
+			alert("This save file could not be read. Check the file and its password.");
+		}
+	};
+	input.click();
 }

@@ -13,8 +13,7 @@
      <script type="module" src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.9.0/cdn/shoelace-autoloader.js"></script>
     <!-- initialize my stuff -->
     <script src="./js/all.js"></script>
-    <script src="./js/games.js"></script>
-    <script src="./js/search.js"></script>
+    <script src="./js/games.js" defer></script>
     <script src="./js/main.js"></script>
 <script src="./js/themes.js"></script>
     <script src="./js/cookie.js"></script>
@@ -91,10 +90,10 @@
         <button id="upload" onclick="uploadMainSave()">Upload Save</button>
       </div>
       <div class="samerow">
-        <button id="random" onclick="selectRandomGame()">
+        <button id="random" onclick="selectRandomGame()" disabled>
           Play a random game!
         </button>
-        <button id="recommend" onclick="recommendedGames()">
+        <button id="recommend" onclick="recommendedGames()" aria-pressed="false" disabled>
           Click to view recommended games!
         </button>
       </div>

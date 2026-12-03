@@ -1,6 +1,6 @@
 <html>
     <head>
-        <script src="/js/all.js"></script>
+        <script src="../../js/all.js"></script>
 
         <style>
             body, html {
@@ -16,10 +16,10 @@
         <script>
             EJS_player = "#game";
             EJS_core = "CORE_NAME";
-            EJS_pathtodata = "/emulatorjs/data/";
+            EJS_pathtodata = new URL("../../emulatorjs/data/", document.baseURI).href;
             EJS_gameUrl = "crystal.gbc";
             EJS_core = 'gba';
         </script>
-        <script src="/emulatorjs/data/loader.js"></script>
+        <script src="../../emulatorjs/data/loader.js"></script>
     </body>
 </html>
