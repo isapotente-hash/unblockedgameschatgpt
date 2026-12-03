@@ -115,7 +115,7 @@ function recommendedGames() {
 
 async function loadGameCatalog() {
 	try {
-		const response = await fetch("./games.json");
+		const response = await fetch("./games.json", { cache: "no-cache" });
 		if (!response.ok) throw new Error("Unable to load the game catalog.");
 		const data = await response.json();
 		gameList = data.sort((left, right) => left.name.localeCompare(right.name));

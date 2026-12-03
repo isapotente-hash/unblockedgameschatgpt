@@ -147,7 +147,7 @@ function navigateGame() {
 async function initializePlayer() {
 	try {
 		const directory = new URLSearchParams(location.search).get("game");
-		const response = await fetch("./games.json");
+		const response = await fetch("./games.json", { cache: "no-cache" });
 		if (!response.ok) throw new Error("The game catalog could not be loaded.");
 		const games = await response.json();
 		const game = games.find(item => item.directory === directory);
