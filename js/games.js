@@ -4,9 +4,18 @@ const pinnedMessage = document.querySelector("#pinnedmessage");
 const gameSearch = document.querySelector("#gamesearch");
 const recommendButton = document.querySelector("#recommend");
 const randomButton = document.querySelector("#random");
+const suggestion = gameGrid.querySelector(".suggest")?.closest("a");
+const pagination = document.querySelector("#game-pages");
+const pageStatus = document.querySelector("#game-page-status");
+const previousPage = document.querySelector("#previous-game-page");
+const nextPage = document.querySelector("#next-game-page");
+const catalogStatus = document.querySelector("#catalog-status");
 const catalogCards = new Map();
 const pinnedGames = readPinnedGames();
+const pageSize = 60;
 let gameList = [];
+let matchingGames = [];
+let page = 1;
 let showRecommended = false;
 
 function readPinnedGames() {
@@ -20,9 +29,49 @@ function readPinnedGames() {
 }
 
 function gameUrl(game) {
+	if (game.embedUrl) return game.embedUrl;
 	const url = new URL("./play.html", document.baseURI);
 	url.searchParams.set("game", game.directory);
 	return url.href;
+}
+
+function gameLink(game) {
+	const link = document.createElement("a");
+	link.href = gameUrl(game);
+	link.setAttribute("aria-label", `Play ${game.name}`);
+	if (game.embedUrl) {
+		link.target = "_blank";
+		link.rel = "noopener noreferrer";
+		link.title = game.source ? `Open ${game.name} in a new tab (${game.source})` : `Open ${game.name} in a new tab`;
+	}
+	return link;
+}
+
+function fallbackCover(name) {
+	const canvas = document.createElement("canvas");
+	canvas.width = 320;
+	canvas.height = 320;
+	const ctx = canvas.getContext("2d");
+	if (!ctx) return "./favicon.png";
+	let hash = 0;
+	for (const code of name) hash = (Math.imul(31, hash) + code.codePointAt(0)) | 0;
+	const hue = Math.abs(hash) % 360;
+	const background = ctx.createLinearGradient(0, 0, 320, 320);
+	background.addColorStop(0, `hsl(${hue} 65% 35%)`);
+	background.addColorStop(1, "#191523");
+	ctx.fillStyle = background;
+	ctx.fillRect(0, 0, 320, 320);
+	ctx.fillStyle = "#ffffff29";
+	ctx.beginPath();
+	ctx.arc(269, 63, 80, 0, Math.PI * 2);
+	ctx.fill();
+	ctx.fillStyle = "#fff";
+	ctx.font = "bold 28px system-ui, sans-serif";
+	ctx.textAlign = "center";
+	ctx.textBaseline = "middle";
+	const display = name.length > 34 ? `${name.slice(0, 33)}…` : name;
+	ctx.fillText(display, 160, 171, 270);
+	return canvas.toDataURL("image/png");
 }
 
 function updatePin(star, game) {
@@ -35,13 +84,12 @@ function createGameCard(game, pinnedCard = false) {
 	const card = document.createElement("div");
 	card.className = "game";
 
-	const launch = document.createElement("a");
-	launch.href = gameUrl(game);
-	launch.setAttribute("aria-label", `Play ${game.name}`);
+	const launch = gameLink(game);
 	const cover = document.createElement("img");
-	cover.src = `${game.directory}/${game.image}`;
-	cover.alt = `${game.name} logo`;
 	cover.loading = "lazy";
+	cover.alt = `${game.name} cover`;
+	cover.addEventListener("error", () => { cover.src = fallbackCover(game.name); }, { once: true });
+	cover.src = game.embedUrl ? game.image || fallbackCover(game.name) : `${game.directory}/${game.image}`;
 	launch.append(cover);
 
 	const name = document.createElement("h1");
@@ -60,12 +108,11 @@ function createGameCard(game, pinnedCard = false) {
 			pinnedGames.add(game.directory);
 		}
 		document.cookie = `starred=${encodeURIComponent(JSON.stringify([...pinnedGames]))}; Path=/; SameSite=Lax`;
-		const originalStar = catalogCards.get(game.directory).querySelector(".star");
-		updatePin(originalStar, game);
+		const originalStar = catalogCards.get(game.directory)?.querySelector(".star");
+		if (originalStar) updatePin(originalStar, game);
 		renderPinned();
 		if (pinnedCard) {
-			const focusTarget = originalStar.closest(".game").style.display === "none" ? gameSearch : originalStar;
-			focusTarget.focus();
+			(originalStar ?? gameSearch).focus();
 		}
 	});
 	star.addEventListener("keydown", event => {
@@ -90,20 +137,44 @@ function renderPinned() {
 
 function filterGames() {
 	const query = gameSearch.value.trim().toLocaleLowerCase();
-	const suggestion = gameGrid.querySelector(".suggest");
-	if (suggestion) suggestion.style.display = query ? "none" : "";
-	for (const game of gameList) {
-		const card = catalogCards.get(game.directory);
+	if (suggestion) suggestion.hidden = Boolean(query);
+	matchingGames = gameList.filter(game => {
 		const matches = game.name.toLocaleLowerCase().includes(query) || game.directory.toLocaleLowerCase().includes(query);
 		const recommended = Boolean(game.recommended) && game.recommended !== "0";
-		card.style.display = matches && (!showRecommended || recommended) ? "" : "none";
+		return matches && (!showRecommended || recommended);
+	});
+	page = 1;
+	renderPage();
+}
+
+function renderPage() {
+	const lastPage = Math.max(1, Math.ceil(matchingGames.length / pageSize));
+	const start = (page - 1) * pageSize;
+	const cards = document.createDocumentFragment();
+	if (suggestion) cards.append(suggestion);
+	catalogCards.clear();
+	for (const game of matchingGames.slice(start, start + pageSize)) {
+		const card = createGameCard(game);
+		catalogCards.set(game.directory, card);
+		cards.append(card);
 	}
+	if (!matchingGames.length) {
+		const empty = document.createElement("p");
+		empty.textContent = "No games match your search.";
+		cards.append(empty);
+	}
+	gameGrid.replaceChildren(cards);
+	pagination.hidden = lastPage === 1;
+	pageStatus.textContent = `Page ${page} of ${lastPage}`;
+	previousPage.disabled = page === 1;
+	nextPage.disabled = page === lastPage;
 }
 
 function selectRandomGame() {
-	if (gameList.length) {
-		location.href = gameUrl(gameList[Math.floor(Math.random() * gameList.length)]);
-	}
+	if (!gameList.length) return;
+	const game = gameList[Math.floor(Math.random() * gameList.length)];
+	if (game.embedUrl) window.open(game.embedUrl, "_blank", "noopener,noreferrer");
+	else location.href = gameUrl(game);
 }
 
 function recommendedGames() {
@@ -113,21 +184,40 @@ function recommendedGames() {
 	filterGames();
 }
 
+async function fetchCatalog(url) {
+	const response = await fetch(url, { cache: "no-cache" });
+	if (!response.ok) throw new Error("Unable to load the game catalog.");
+	return response.json();
+}
+
+function isHttpsUrl(value) {
+	try {
+		const url = new URL(value);
+		return url.protocol === "https:" && !url.username && !url.password;
+	} catch { return false; }
+}
+
+async function loadEmbeddedGames() {
+	const manifest = await fetchCatalog("./embeds/index.json");
+	const parts = await Promise.allSettled(manifest.map(file => fetchCatalog(`./embeds/${file}`)));
+	if (parts.some(result => result.status === "rejected")) {
+		catalogStatus.textContent = "Some linked games could not load. Refresh to try again.";
+		catalogStatus.hidden = false;
+	}
+	return parts.flatMap(result => result.status === "fulfilled" ? result.value : [])
+		.filter(game => isHttpsUrl(game.embedUrl))
+		.map(game => ({ ...game, image: isHttpsUrl(game.image) ? game.image : "" }));
+}
+
 async function loadGameCatalog() {
 	try {
-		const response = await fetch("./games.json", { cache: "no-cache" });
-		if (!response.ok) throw new Error("Unable to load the game catalog.");
-		const data = await response.json();
-		gameList = data.sort((left, right) => left.name.localeCompare(right.name));
+		const [hosted, embedded] = await Promise.all([fetchCatalog("./games.json"), loadEmbeddedGames().catch(() => {
+			catalogStatus.textContent = "Linked games could not load. Refresh to try again.";
+			catalogStatus.hidden = false;
+			return [];
+		})]);
+		gameList = [...hosted, ...embedded].sort((left, right) => left.name.localeCompare(right.name));
 		gameSearch.placeholder = `Click here to search through our ${gameList.length} games!`;
-		const cards = document.createDocumentFragment();
-		for (const game of gameList) {
-			const card = createGameCard(game);
-			catalogCards.set(game.directory, card);
-			cards.append(card);
-		}
-		gameGrid.append(cards);
-		gameGrid.querySelector("#message")?.remove();
 		randomButton.disabled = !gameList.length;
 		recommendButton.disabled = !gameList.length;
 		renderPinned();
@@ -138,6 +228,8 @@ async function loadGameCatalog() {
 	}
 }
 
+previousPage.addEventListener("click", () => { page--; renderPage(); });
+nextPage.addEventListener("click", () => { page++; renderPage(); });
 gameSearch.addEventListener("input", filterGames);
 const searchQuery = new URLSearchParams(location.search).get("q");
 if (searchQuery) gameSearch.value = searchQuery;

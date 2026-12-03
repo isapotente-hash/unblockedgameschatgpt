@@ -13,7 +13,7 @@
      <script type="module" src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.9.0/cdn/shoelace-autoloader.js"></script>
     <!-- initialize my stuff -->
     <script src="./js/all.js"></script>
-    <script src="./js/games.js?v=2" defer></script>
+    <script src="./js/games.js?v=3" defer></script>
     <script src="./js/main.js"></script>
 <script src="./js/themes.js"></script>
     <script src="./js/cookie.js"></script>
@@ -92,6 +92,12 @@
       
 
       <h2>All Games</h2>
+      <p id="catalog-status" role="status" hidden></p>
+      <nav id="game-pages" aria-label="Game list pages" hidden>
+        <button id="previous-game-page" type="button">Previous</button>
+        <span id="game-page-status" aria-live="polite"></span>
+        <button id="next-game-page" type="button">Next</button>
+      </nav>
       <div id="games">
         <a href="./suggest.html"><div class="suggest"><img src="img/addlink.svg" alt="Add Game logo" style="filter: invert(1);"><h1>Suggest a game!</h1></div></a>
         <p id="message">games loading..</p>
