@@ -16,9 +16,11 @@
     <main class="player-main">
       <div class="game-stage">
         <p id="load-status" class="player-message" role="status">Loading game…</p>
-        <iframe id="arcade-frame" title="Game" allow="autoplay; fullscreen; gamepad"
-          sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-downloads allow-modals"
-          allowfullscreen></iframe>
+        <div class="game-viewport">
+          <iframe id="arcade-frame" title="Game" allow="autoplay; fullscreen; gamepad"
+            sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-downloads allow-modals"
+            allowfullscreen></iframe>
+        </div>
         <button id="exit-fullscreen" type="button" hidden>Exit fullscreen</button>
       </div>
 

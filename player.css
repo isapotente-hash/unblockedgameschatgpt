@@ -30,15 +30,29 @@ body {
 
 .game-stage {
   position: relative;
+  display: grid;
+  place-items: center;
   min-height: 0;
+  min-width: 0;
+  overflow: hidden;
   background: #08070a;
 }
 
+.game-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
 #arcade-frame {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
   border: 0;
+  transform-origin: 0 0;
 }
 
 .game-stage:fullscreen { width: 100%; height: 100%; }

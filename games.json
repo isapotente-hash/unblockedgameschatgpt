@@ -4,20 +4,11 @@
     "name": "Deal or No Deal",
     "image": "cover.svg",
     "directory": "deal",
-    "recommended": "1"
+    "recommended": "1",
+    "viewport": {"width":640,"height":480}
   },
-{
-    "name": "Soccer Skills",
-    "image": "cover.svg",
-    "directory": "skills",
-    "recommended": "1"
-  },      
-      {
-    "name": "Slope 3",
-    "image": "cover.svg",
-    "directory": "slope3",
-    "recommended": "1"
-  },
+      
+      
       {
     "name": "Snowball Fighter",
     "image": "cover.svg",
@@ -76,25 +67,29 @@
     "name": "Minesweeper",
     "image": "cover.svg",
     "directory": "minesweeper",
-    "recommended": "1"
+    "recommended": "1",
+    "viewport": {"width":200,"height":256}
   },
       {
     "name": "POOM",
     "image": "cover.svg",
     "directory": "poom",
-    "recommended": "1"
+    "recommended": "1",
+    "viewport": {"width":400,"height":450}
   },
       {
     "name": "Solitaire",
     "image": "cover.svg",
     "directory": "solitaire",
-    "recommended": "1"
+    "recommended": "1",
+    "viewport": {"width":650,"height":540}
   },
       {
     "name": "Spank the Monkey",
     "image": "cover.svg",
     "directory": "spankthemonkey",
-    "recommended": "1"
+    "recommended": "1",
+    "viewport": {"width":850,"height":400}
   },
       {
     "name": "CMM Client",
@@ -106,7 +101,8 @@
     "name": "Pool",
     "image": "cover.svg",
     "directory": "pool",
-    "recommended": "1"
+    "recommended": "1",
+    "viewport": {"width":700,"height":400}
   }, 
     {
     "name": "Yohoho.io",
@@ -182,13 +178,15 @@
   {
     "name": "Worlds Hardest Game",
     "directory": "worldshardestgame",
-    "image": "icon.png"
+    "image": "icon.png",
+    "viewport": {"width":550,"height":400}
   },
   {
     "name": "GBA Emulator",
     "directory": "gba",
     "image": "icon.png",
-    "recommended": "1"
+    "recommended": "1",
+    "viewport": "fluid"
   },
   {
     "name": "Celeste",
@@ -209,7 +207,8 @@
   {
     "name": "Cluster Rush",
     "directory": "cluster-rush",
-    "image": "icon.jpg"
+    "image": "icon.jpg",
+    "viewport": {"width":1280,"height":720}
   },
   {
     "name": "Vex 3",
@@ -219,17 +218,20 @@
   {
     "name": "Adventure Capitalist",
     "directory": "adventure-capitalist",
-    "image": "logo.webp"
+    "image": "logo.webp",
+    "viewport": {"width":335,"height":667}
   },
   {
     "name": "Bloons Tower Defense 3",
     "directory": "btd3",
-    "image": "icon.png"
+    "image": "icon.png",
+    "viewport": {"width":640,"height":480}
   },
   {
     "name": "Avalanche",
     "directory": "avalanche",
-    "image": "icon.png"
+    "image": "icon.png",
+    "viewport": {"width":550,"height":400}
   },
   {
     "name": "Slope",
@@ -244,7 +246,8 @@
   {
     "name": "Run 2",
     "directory": "run2",
-    "image": "icon.jpg"
+    "image": "icon.jpg",
+    "viewport": {"width":550,"height":400}
   },
   {
     "name": "Vex 5",
@@ -259,7 +262,8 @@
   {
     "name": "Vex 2",
     "directory": "vex2",
-    "image": "icon.png"
+    "image": "icon.png",
+    "viewport": {"width":640,"height":560}
   },
   {
     "name": "Crossy Road",
@@ -279,17 +283,20 @@
   {
     "name": "Gun Mayhem 2",
     "directory": "gunmayhem2",
-    "image": "icon.png"
+    "image": "icon.png",
+    "viewport": {"width":900,"height":600}
   },
   {
     "name": "CircloO",
     "directory": "circloo",
-    "image": "icon.png"
+    "image": "icon.png",
+    "viewport": {"width":800,"height":600}
   },
   {
     "name": "Vex",
     "directory": "vex",
-    "image": "icon.png"
+    "image": "icon.png",
+    "viewport": {"width":550,"height":550}
   },
   {
     "name": "Stack",
@@ -309,13 +316,10 @@
   {
     "name": "Chibi Knight",
     "directory": "chibiknight",
-    "image": "icon.png"
+    "image": "icon.png",
+    "viewport": {"width":640,"height":480}
   },
-  {
-    "name": "1v1.lol",
-    "directory": "1v1lol",
-    "image": "splash.png"
-  },
+  
   {
     "name": "Dino",
     "directory": "dino",
@@ -324,13 +328,10 @@
   {
     "name": "Turbowarp",
     "directory": "turbowarp",
-    "image": "icon.png"
+    "image": "icon.png",
+    "viewport": "fluid"
   },
-  {
-    "name": "Tetris",
-    "directory": "tetris",
-    "image": "icon.png"
-  },
+  
   {
     "name": "Geometry Dash",
     "directory": "geometrydash",
@@ -354,7 +355,8 @@
   {
     "name": "Offline Paradise",
     "directory": "offlineparadise",
-    "image": "icon.png"
+    "image": "icon.png",
+    "viewport": {"width":1920,"height":1080}
   },
   {
     "name": "2048",
@@ -374,7 +376,8 @@
   {
     "name": "Super Meat Boy",
     "directory": "supermeatboy",
-    "image": "icon.png"
+    "image": "icon.png",
+    "viewport": {"width":300,"height":500}
   },
   {
     "name": "Vex 6",
@@ -415,7 +418,8 @@
   {
     "name": "Gun Mayhem Redux",
     "directory": "gunmayhemredux",
-    "image": "icon.png"
+    "image": "icon.png",
+    "viewport": {"width":1000,"height":560}
   },
   {
     "name": "I Wanna Be Thy Copy",
@@ -430,12 +434,14 @@
   {
     "name": "Champion Island",
     "directory": "championisland",
-    "image": "icon.png"
+    "image": "icon.png",
+    "viewport": {"width":960,"height":540}
   },
   {
     "name": "Learn to Fly",
     "directory": "learntofly",
-    "image": "icon.png"
+    "image": "icon.png",
+    "viewport": {"width":640,"height":480}
   },
   {
     "name": "Wordle Bot",
@@ -475,7 +481,8 @@
   {
     "name": "Gun Mayhem",
     "directory": "gunmayhem",
-    "image": "icon.png"
+    "image": "icon.png",
+    "viewport": {"width":900,"height":600}
   },
   {
     "name": "Duck Life 4",
@@ -485,22 +492,26 @@
   {
     "name": "Achievement Unlocked",
     "directory": "achieveunlocked",
-    "image": "icon.png"
+    "image": "icon.png",
+    "viewport": {"width":720,"height":400}
   },
   {
     "name": "Achievement Unlocked 2",
     "directory": "achieveunlocked2",
-    "image": "icon.png"
+    "image": "icon.png",
+    "viewport": {"width":800,"height":500}
   },
   {
     "name": "This Is The Only Level",
     "directory": "thisistheonlylevel",
-    "image": "logo.png"
+    "image": "logo.png",
+    "viewport": {"width":700,"height":500}
   },
   {
     "name": "This Is The Only Level 2",
     "directory": "thisistheonlylevel2",
-    "image": "icon.png"
+    "image": "icon.png",
+    "viewport": {"width":800,"height":500}
   },
   {
     "name": "Bitlife",
@@ -525,12 +536,14 @@
   {
     "name": "ovo",
     "directory": "ovo",
-    "image": "ovo3.png"
+    "image": "ovo3.png",
+    "viewport": {"width":640,"height":640}
   },
   {
     "name": "There Is No Game",
     "directory": "thereisnogame",
-    "image": "icon-256.png"
+    "image": "icon-256.png",
+    "viewport": {"width":320,"height":180}
   },
   {
     "name": "Universal Paperclips",
@@ -547,7 +560,8 @@
   {
     "name": "Learn to Fly 2",
     "directory": "learntofly2",
-    "image": "logo.jpg"
+    "image": "logo.jpg",
+    "viewport": {"width":640,"height":480}
   },
   {
     "name": "Worlds Hardest Game 2",
@@ -562,7 +576,8 @@
   {
     "name": "Slope Ball",
     "directory": "slope-ball",
-    "image": "icon.jpg"
+    "image": "icon.jpg",
+    "viewport": {"width":960,"height":1280}
   },
   {
     "name": "Slope 2",
@@ -572,27 +587,32 @@
   {
     "name": "Learn to Fly Idle",
     "directory": "learntoflyidle",
-    "image": "icon.jpg"
+    "image": "icon.jpg",
+    "viewport": {"width":720,"height":540}
   },
   {
     "name": "Red Ball 4",
     "directory": "redball4",
-    "image": "redball4.webp"
+    "image": "redball4.webp",
+    "viewport": {"width":640,"height":480}
   },
   {
     "name": "Red Ball 4 Vol 3",
     "directory": "redball4vol3",
-    "image": "redball4vol3.webp"
+    "image": "redball4vol3.webp",
+    "viewport": {"width":640,"height":480}
   },
   {
     "name": "Red Ball 4 Vol 2",
     "directory": "redball4vol2",
-    "image": "redball4vol2.webp"
+    "image": "redball4vol2.webp",
+    "viewport": {"width":640,"height":480}
   },
   {
     "name": "Red Ball 3",
     "directory": "redball3",
-    "image": "redball3.png"
+    "image": "redball3.png",
+    "viewport": {"width":630,"height":420}
   },
   {
     "name": "Snake",
@@ -602,7 +622,8 @@
   {
     "name": "Pacman",
     "directory": "pacman",
-    "image": "icon.png"
+    "image": "icon.png",
+    "viewport": {"width":360,"height":420}
   },
   {
     "name": "Color Switch",
@@ -612,33 +633,39 @@
   {
     "name": "Halloween 2016",
     "directory": "halloween2016",
-    "image": "logo.png"
+    "image": "logo.png",
+    "viewport": {"width":640,"height":360}
   },
   {
     "name": "Game Maker Doodle",
     "directory": "gamemaker",
     "image": "images.jpeg",
-    "recommended": "1"
+    "recommended": "1",
+    "viewport": {"width":960,"height":540}
   },
   {
     "name": "The Impossible Game",
     "directory": "theimpossiblegame",
-    "image": "image.jpg"
+    "image": "image.jpg",
+    "viewport": {"width":480,"height":320}
   },
   {
     "name": "Papas Freezeria",
     "directory": "papasfreezeria",
-    "image": "images.jpeg"
+    "image": "images.jpeg",
+    "viewport": {"width":640,"height":480}
   },
   {
     "name": "Papas Pizzeria",
     "directory": "papaspizzeria",
-    "image": "images.jpeg"
+    "image": "images.jpeg",
+    "viewport": {"width":600,"height":450}
   },
   {
     "name": "Idle Breakout",
     "directory": "idlebreakout",
-    "image": "image.png"
+    "image": "image.png",
+    "viewport": {"width":1024,"height":768}
   },
   {
     "name": "Stickman Hook",
@@ -665,7 +692,8 @@
   {
     "name": "Retro Bowl",
     "directory": "retrobowl",
-    "image": "img/icon.jpg"
+    "image": "img/icon.jpg",
+    "viewport": {"width":960,"height":540}
   },
   {
     "name": "Tunnel Rush",
@@ -725,7 +753,8 @@
   {
     "name": "Tron",
     "directory": "tron",
-    "image": "icon.png"
+    "image": "icon.png",
+    "viewport": {"width":600,"height":520}
   },
   {
     "name": "Thirty Dollar Website",
@@ -750,28 +779,28 @@
   {
     "name": "Run 3",
     "directory": "run3",
-    "image": "icon.jpeg"
+    "image": "icon.jpeg",
+    "viewport": {"width":800,"height":600}
   },
   {
     "name": "Dragon Ball Devolution",
     "directory": "dragonballdevolution",
-    "image": "images.jpeg"
+    "image": "images.jpeg",
+    "viewport": {"width":500,"height":300}
   },
   {
     "name": "Run",
     "directory": "run",
-    "image": "icon.jpeg"
+    "image": "icon.jpeg",
+    "viewport": {"width":550,"height":400}
   },
   {
     "name": "Super Smash Flash",
     "directory": "supersmashflash",
-    "image": "ssf.jpg"
+    "image": "ssf.jpg",
+    "viewport": {"width":700,"height":400}
   },
-  {
-    "name": "Stickman Climb",
-    "directory": "stickmanclimb",
-    "image": "icon.avif"
-  },
+  
   {
     "name": "Getaway Shooter",
     "directory": "getawayshooter",
@@ -780,52 +809,62 @@
   {
     "name": "Riddle School",
     "directory": "riddleschool",
-    "image": "RiddleSchool2.png"
+    "image": "RiddleSchool2.png",
+    "viewport": {"width":550,"height":400}
   },
   {
     "name": "Riddle School 2",
     "directory": "riddleschool2",
-    "image": "icon.png"
+    "image": "icon.png",
+    "viewport": {"width":700,"height":400}
   },
   {
     "name": "Riddle School 3",
     "directory": "riddleschool3",
-    "image": "riddle-school-3.webp"
+    "image": "riddle-school-3.webp",
+    "viewport": {"width":700,"height":475}
   },
   {
     "name": "Riddle School 4",
     "directory": "riddleschool4",
-    "image": "Untitled.jpeg"
+    "image": "Untitled.jpeg",
+    "viewport": {"width":640,"height":480}
   },
   {
     "name": "Riddle School 5",
     "directory": "riddleschool5",
-    "image": "Untitled.jpeg"
+    "image": "Untitled.jpeg",
+    "viewport": {"width":640,"height":480}
   },
   {
     "name": "Riddle Transfer",
     "directory": "riddleschooltransfer",
-    "image": "Untitled.jpeg"
+    "image": "Untitled.jpeg",
+    "viewport": {"width":640,"height":480}
   },
   {
     "name": "Riddle Transfer 2",
     "directory": "riddleschooltransfer2",
-    "image": "aUntitled.jpeg"
+    "image": "aUntitled.jpeg",
+    "viewport": {"width":800,"height":600}
   },
   {
     "name": "Zombocalypse",
     "directory": "zombocalypse",
-    "image": "zombocalypse-2.webp"
+    "image": "zombocalypse-2.webp",
+    "viewport": {"width":700,"height":400}
   },
   {
     "name": "Papas Burgeria",
     "directory": "papasburgeria",
-    "image": "images.jpeg"
+    "image": "images.jpeg",
+    "viewport": {"width":640,"height":480}
   },
   {
     "name": "Duck Life 5",
     "directory": "ducklife5",
-    "image": "ducklife5.png"
+    "image": "ducklife5.png",
+    "viewport": {"width":800,"height":450}
   },
   {
     "name": "Duck Life 6",
@@ -835,7 +874,8 @@
   {
     "name": "webretro",
     "directory": "webretro",
-    "image": "assets/icons/icon204.png"
+    "image": "assets/icons/icon204.png",
+    "viewport": "fluid"
   },
   {
     "name": "osu!mania",
@@ -865,7 +905,8 @@
   {
     "name": "Happy Wheels",
     "directory": "happywheels",
-    "image": "Untitled.jpeg"
+    "image": "Untitled.jpeg",
+    "viewport": {"width":900,"height":500}
   },
   {
     "name": "Fireboy & Watergirl 2",
@@ -895,7 +936,8 @@
   {
     "name": "Sprinter",
     "directory": "sprinter",
-    "image": "icon.jpeg"
+    "image": "icon.jpeg",
+    "viewport": {"width":640,"height":480}
   },
   {
     "name": "Amazing Rope Police",
@@ -905,32 +947,38 @@
   {
     "name": "Ruffle",
     "directory": "ruffle",
-    "image": "favicon-180.png"
+    "image": "favicon-180.png",
+    "viewport": "fluid"
   },
   {
     "name": "emulatorJS",
     "directory": "emulatorjs",
-    "image": "logo.png"
+    "image": "logo.png",
+    "viewport": "fluid"
   },
   {
     "name": "Geometry Rash",
     "directory": "geometryrash",
-    "image": "icon-114.png"
+    "image": "icon-114.png",
+    "viewport": {"width":1280,"height":720}
   },
   {
     "name": "Bloons Tower Defense",
     "directory": "btd",
-    "image": "logo.webp"
+    "image": "logo.webp",
+    "viewport": {"width":640,"height":480}
   },
   {
     "name": "Bloons Tower Defense 2",
     "directory": "btd2",
-    "image": "logo.webp"
+    "image": "logo.webp",
+    "viewport": {"width":640,"height":480}
   },
   {
     "name": "Bloons Tower Defense 4",
     "directory": "btd4",
-    "image": "logo.jpg"
+    "image": "logo.jpg",
+    "viewport": {"width":640,"height":640}
   },
   {
     "name": "Bloons Tower Defense 6",
@@ -940,17 +988,20 @@
   {
     "name": "Bloons Tower Defense 5",
     "directory": "btd5",
-    "image": "wogo.png"
+    "image": "wogo.png",
+    "viewport": {"width":800,"height":620}
   },
   {
     "name": "Last Horizon",
     "directory": "lasthorizon",
-    "image": "wogo owo.jpg"
+    "image": "wogo owo.jpg",
+    "viewport": {"width":740,"height":620}
   },
   {
     "name": "1 on 1 Soccer",
     "directory": "1on1soccer",
-    "image": "logo.jpg"
+    "image": "logo.jpg",
+    "viewport": {"width":550,"height":400}
   },
   {
     "name": "Among Us",
@@ -960,7 +1011,8 @@
   {
     "name": "Bad Piggies",
     "directory": "badpiggies",
-    "image": "badpiggies.png"
+    "image": "badpiggies.png",
+    "viewport": {"width":960,"height":600}
   },
   {
     "name": "Sandtrix",
@@ -980,7 +1032,8 @@
   {
     "name": "Retro Bowl College",
     "directory": "retrobowlcollege",
-    "image": "unnamed.png"
+    "image": "unnamed.png",
+    "viewport": {"width":853,"height":480}
   },
   {
     "name": "We Become What We Behold",
@@ -1000,12 +1053,14 @@
   {
     "name": "Super Smash Bros",
     "directory": "supersmashbros",
-    "image": "logo.jpg"
+    "image": "logo.jpg",
+    "viewport": {"width":4,"height":3}
   },
   {
     "name": "Skibidi 1 v 100",
     "directory": "skibiditoilet",
-    "image": "logo.png"
+    "image": "logo.png",
+    "viewport": {"width":960,"height":600}
   },
   {
     "name": "Drive Mad",
@@ -1025,17 +1080,20 @@
   {
     "name": "Monkey Mart",
     "directory": "monkeymart",
-    "image": "unnamed.png"
+    "image": "unnamed.png",
+    "viewport": {"width":640,"height":360}
   },
   {
     "name": "Factory Balls",
     "directory": "factoryballs",
-    "image": "fac.png"
+    "image": "fac.png",
+    "viewport": {"width":640,"height":600}
   },
   {
     "name": "Factory Balls Forever",
     "directory": "factoryballsforever",
-    "image": "fac.png"
+    "image": "fac.png",
+    "viewport": {"width":960,"height":720}
   },
   {
     "name": "Funny Shooter 2",
@@ -1045,7 +1103,8 @@
   {
     "name": "Bad Time Simulator",
     "directory": "badtimesimulator",
-    "image": "icon-114.png"
+    "image": "icon-114.png",
+    "viewport": {"width":640,"height":480}
   },
   {
     "name": "Commodore 64 Clicker",
@@ -1055,7 +1114,8 @@
   {
     "name": "Stickman Boost",
     "directory": "stickmanboost",
-    "image": "base/img1.jpg"
+    "image": "base/img1.jpg",
+    "viewport": {"width":800,"height":576}
   },
   {
     "name": "Stickman Golf",
@@ -1067,11 +1127,7 @@
     "directory": "basketbros",
     "image": "thumb.jpg"
   },
-  {
-    "name": "justfall.lol",
-    "directory": "justfalllol",
-    "image": "unnamed.png"
-  },
+  
   {
     "name": "Doge Miner",
     "directory": "dogeminer",
@@ -1160,7 +1216,8 @@
   {
     "name": "Knife Hit",
     "directory": "knifehit",
-    "image": "icon.png"
+    "image": "icon.png",
+    "viewport": {"width":720,"height":1280}
   },
   {
     "name": "Lazy Jump 3D",
@@ -1180,7 +1237,8 @@
   {
     "name": "Skibidi Toilet Attack",
     "directory": "skibiditoiletattack",
-    "image": "logo.png"
+    "image": "logo.png",
+    "viewport": {"width":480,"height":800}
   },
   {
     "name": "Tiny Fishing",
@@ -1190,12 +1248,14 @@
   {
     "name": "TU-95",
     "directory": "tu95",
-    "image": "tu-95.webp"
+    "image": "tu-95.webp",
+    "viewport": {"width":670,"height":450}
   },
   {
     "name": "TU-46",
     "directory": "tu46",
-    "image": "tu-46.webp"
+    "image": "tu-46.webp",
+    "viewport": {"width":670,"height":550}
   },
   {
     "name": "Russian Car Driver",
@@ -1205,17 +1265,20 @@
   {
     "name": "Legend of Zelda - Ocarina of Time",
     "directory": "ocarinaoftime",
-    "image": "oc.jpg"
+    "image": "oc.jpg",
+    "viewport": {"width":4,"height":3}
   },
   {
     "name": "Metroid: Zero Mission",
     "directory": "metroidzeromission",
-    "image": "zero.jpeg"
+    "image": "zero.jpeg",
+    "viewport": {"width":240,"height":160}
   },
   {
     "name": "Guilty Gear",
     "directory": "guiltygear",
-    "image": "ggx.jpg"
+    "image": "ggx.jpg",
+    "viewport": {"width":240,"height":160}
   },
   {
     "name": "A Dark Room",
@@ -1225,62 +1288,69 @@
   {
     "name": "Fancy Pants Adventures",
     "directory": "fancypantsadventures",
-    "image": "fpa.webp"
+    "image": "fpa.webp",
+    "viewport": {"width":720,"height":480}
   },
   {
     "name": "Fancy Pants Adventures 2",
     "directory": "fancypantsadventures2",
-    "image": "fpa2.avif"
+    "image": "fpa2.avif",
+    "viewport": {"width":720,"height":480}
   },
-  {
-    "name": "Line Rider",
-    "directory": "linerider",
-    "image": "boosh.png"
-  },
+  
   {
     "name": "Funny Ball Game",
     "directory": "funnyballgame",
-    "image": "ball.jpg"
+    "image": "ball.jpg",
+    "viewport": {"width":640,"height":480}
   },
   {
     "name": "Henry Stickmin - Stealing the Diamond",
     "directory": "stealingthediamond",
-    "image": "diamante.avif"
+    "image": "diamante.avif",
+    "viewport": {"width":650,"height":410}
   },
   {
     "name": "Henry Stickmin - Breaking the Bank",
     "directory": "breakingthebank",
-    "image": "balling.avif"
+    "image": "balling.avif",
+    "viewport": {"width":550,"height":400}
   },
   {
     "name": "Henry Stickmin - Escaping the Prison",
     "directory": "escapingtheprison",
-    "image": "pwison.avif"
+    "image": "pwison.avif",
+    "viewport": {"width":650,"height":450}
   },
   {
     "name": "Henry Stickmin - Fleeing the Complex",
     "directory": "fleeingthecomplex",
-    "image": "flee.jpg"
+    "image": "flee.jpg",
+    "viewport": {"width":800,"height":480}
   },
   {
     "name": "Henry Stickmin - Infiltrating the Airship",
     "directory": "infiltratingtheairship",
-    "image": "air.avif"
+    "image": "air.avif",
+    "viewport": {"width":800,"height":450}
   },
   {
     "name": "Pandemic",
     "directory": "pandemic",
-    "image": "sddefault.jpg"
+    "image": "sddefault.jpg",
+    "viewport": {"width":750,"height":475}
   },
   {
     "name": "Pandemic 2",
     "directory": "pandemic2",
-    "image": "pan2.webp"
+    "image": "pan2.webp",
+    "viewport": {"width":700,"height":500}
   },
   {
     "name": "Age of War",
     "directory": "ageofwar",
-    "image": "warofage.jpg"
+    "image": "warofage.jpg",
+    "viewport": {"width":650,"height":450}
   },
   {
     "name": "Soundboard",
@@ -1290,7 +1360,8 @@
   {
     "name": "The Impossible Quiz",
     "directory": "theimpossiblequiz",
-    "image": "tiq.avif"
+    "image": "tiq.avif",
+    "viewport": {"width":550,"height":400}
   },
   {
     "name": "2D Rocket League",
@@ -1300,7 +1371,8 @@
   {
     "name": "Pizza Tower",
     "directory": "pizzatower",
-    "image": "images/menubg.png"
+    "image": "images/menubg.png",
+    "viewport": {"width":960,"height":540}
   },
   {
     "name": "Monster Tracks",
@@ -1360,7 +1432,8 @@
   {
     "name": "Dadish 3",
     "directory": "dadish3",
-    "image": "splash.png"
+    "image": "splash.png",
+    "viewport": {"width":960,"height":540}
   },
   {
     "name": "Watermelon Game",
