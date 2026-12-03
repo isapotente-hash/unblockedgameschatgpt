@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#201a2e">
+  <title>Play | Selenite</title>
+  <link rel="icon" href="./favicon.ico">
+  <link rel="stylesheet" href="./themes.css">
+  <link rel="stylesheet" href="./player.css">
+  <script src="./js/ad-free.js" defer></script>
+  <script src="./js/player.js" defer></script>
+</head>
+<body theme="main">
+  <div class="player-shell">
+    <main class="player-main">
+      <div class="game-stage">
+        <p id="load-status" class="player-message" role="status">Loading game…</p>
+        <iframe id="arcade-frame" title="Game" allow="autoplay; fullscreen; gamepad"
+          sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-downloads allow-modals"
+          allowfullscreen></iframe>
+        <button id="exit-fullscreen" type="button" hidden>Exit fullscreen</button>
+      </div>
+
+      <section class="game-dock" aria-label="Player controls">
+        <div class="game-identity">
+          <img id="game-cover" src="./favicon.ico" alt="" width="46" height="46">
+          <h1 id="game-title">Play a game</h1>
+        </div>
+        <div class="game-actions" id="game-actions">
+          <button id="reload-game" type="button" disabled><span aria-hidden="true">↻</span> Reload</button>
+          <button id="fullscreen-game" type="button" disabled><span aria-hidden="true">⛶</span> Fullscreen</button>
+          <a id="open-direct" target="_blank" rel="noopener" hidden><span aria-hidden="true">↗</span> Open game</a>
+          <button id="share-game" type="button" disabled>Copy link</button>
+        </div>
+        <button id="toggle-tools" class="tool-toggle" type="button" aria-controls="game-actions" aria-expanded="true">Hide tools</button>
+        <div class="share-status">
+          <p id="action-status" role="status" hidden></p>
+          <input id="share-link" aria-label="Game link to copy" readonly hidden>
+        </div>
+      </section>
+    </main>
+
+    <nav class="player-rail" aria-label="Site navigation">
+      <a href="./index.html">Home</a>
+      <a href="./projects.html" class="rail-active">Games</a>
+      <a href="./projects.html#pinned">Pinned</a>
+      <a href="./bookmarklets.html">Bookmarks</a>
+      <div class="rail-end">
+        <a href="./settings.html">Settings</a>
+        <a href="./about.html">About</a>
+      </div>
+    </nav>
+  </div>
+</body>
+</html>

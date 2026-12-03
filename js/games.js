@@ -20,8 +20,9 @@ function readPinnedGames() {
 }
 
 function gameUrl(game) {
-	const gamePath = game.directory.split("/").map(encodeURIComponent).join("/");
-	return new URL(`./${gamePath}/index.html`, document.baseURI).href;
+	const url = new URL("./play.html", document.baseURI);
+	url.searchParams.set("game", game.directory);
+	return url.href;
 }
 
 function updatePin(star, game) {
